@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northpost — AI Christmas Card Studio</title>
+<meta name="description" content="Write, design and send a Christmas card in a minute. AI-written blessings, four hand-drawn card themes, one shareable link.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23A31621'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23FBF7EE' font-family='Georgia,serif'%3EN%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="wordmark">
+    <span class="wordmark-name">Northpost</span>
+    <span class="wordmark-sub">AI Christmas Card Studio</span>
+  </div>
+  <p class="topbar-note">Est. at the North Pole · Delivers by link, not reindeer</p>
+</header>
+
+<main class="studio">
+  <section class="editor" aria-label="Card editor">
+    <h1>Send a little<br>North Pole magic.</h1>
+    <p class="lede">Fill in the names, pick a mood, and let the elves draft the blessing. Download the card as a picture, or send it as a link.</p>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="recipient">To</label>
+        <input id="recipient" type="text" placeholder="e.g. Mom" maxlength="40" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sender">From</label>
+        <input id="sender" type="text" placeholder="e.g. Dian" maxlength="40" autocomplete="off">
+      </div>
+    </div>
+
+    <fieldset class="picker">
+      <legend>Tone of the blessing</legend>
+      <div class="chip-row" id="toneRow" role="radiogroup" aria-label="Tone">
+        <button type="button" class="chip" data-tone="warm" role="radio" aria-checked="true">Warm</button>
+        <button type="button" class="chip" data-tone="funny" role="radio" aria-checked="false">Funny</button>
+        <button type="button" class="chip" data-tone="romantic" role="radio" aria-checked="false">Romantic</button>
+        <button type="button" class="chip" data-tone="formal" role="radio" aria-checked="false">Formal</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="picker">
+      <legend>Card design</legend>
+      <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Card design">
+        <button type="button" class="theme-swatch theme-classic" data-theme="classic" role="radio" aria-checked="true">
+          <span class="swatch-name">Classic Red &amp; Gold</span>
+        </button>
+        <button type="button" class="theme-swatch theme-night" data-theme="night" role="radio" aria-checked="false">
+          <span class="swatch-name">Snowy Night</span>
+        </button>
+        <button type="button" class="theme-swatch theme-cream" data-theme="cream" role="radio" aria-checked="false">
+          <span class="swatch-name">Minimal Cream</span>
+        </button>
+        <button type="button" class="theme-swatch theme-retro" data-theme="retro" role="radio" aria-checked="false">
+          <span class="swatch-name">Playful Retro</span>
+        </button>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="blessing">Your blessing</label>
+      <textarea id="blessing" rows="5" maxlength="420" placeholder="Write something kind, or let the elves draft it below…"></textarea>
+      <div class="blessing-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">Generate blessing with AI</button>
+        <button type="button" id="shuffleBtn" class="btn btn-ghost">Shuffle a classic</button>
+      </div>
+      <p class="hint" id="aiHint">No API key yet? Generation still works — it falls back to our hand-written classics.</p>
+    </div>
+
+    <details class="settings">
+      <summary>AI settings (optional)</summary>
+      <div class="field">
+        <label for="apiKey">OpenAI API key</label>
+        <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false">
+        <p class="hint">Stored only in your browser (localStorage), sent only to OpenAI. Never shared, never uploaded to us — there is no "us", this page is fully static.</p>
+      </div>
+      <div class="field">
+        <label for="model">Model</label>
+        <input id="model" type="text" value="gpt-4o-mini" autocomplete="off" spellcheck="false">
+      </div>
+    </details>
+
+    <div class="send-row">
+      <button type="button" id="downloadBtn" class="btn btn-send">Download PNG</button>
+      <button type="button" id="shareBtn" class="btn btn-outline">Copy share link</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="preview" aria-label="Card preview">
+    <div class="card-mat">
+      <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+      <div class="postmark" aria-hidden="true">
+        <span>NORTH POLE</span>
+        <span class="postmark-date">DEC 25</span>
+        <span>PAR AVION</span>
+      </div>
+    </div>
+    <p class="preview-note">Live preview · exports at 1080 × 1350, ready for any feed or chat.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Northpost — built for the Merry Shipmas hackathon. No accounts, no tracking; your card lives in the link itself.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

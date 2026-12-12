@@ -1,0 +1,267 @@
+/* Northpost design tokens
+   Subject: a North Pole post office desk at night.
+   Palette: deep pine desk, warm paper, cranberry ink, gold foil.
+   Type: Georgia serif for display (postal, printed), system sans for controls.
+   Signature: airmail-striped mat + rotated postmark stamp on the preview. */
+:root {
+  --pine: #173f2c;
+  --pine-deep: #102e20;
+  --paper: #fbf7ee;
+  --paper-dim: #f1e9d8;
+  --cranberry: #a31621;
+  --cranberry-dark: #7d1019;
+  --gold: #c9a227;
+  --ink: #22301f;
+  --ink-soft: #55624f;
+  --line: #ddd2ba;
+  --radius: 10px;
+  --serif: Georgia, "Times New Roman", "Songti SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pine-deep);
+  background-image: radial-gradient(ellipse 90% 60% at 75% 0%, #1d4c34 0%, var(--pine-deep) 70%);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+  color: var(--paper);
+}
+.wordmark-name {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.wordmark-sub {
+  margin-left: 0.7rem;
+  font-size: 0.85rem;
+  color: #cfe0d2;
+}
+.topbar-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #9db8a4;
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+/* ---------- layout ---------- */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(340px, 520px) 1fr;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+  padding: 0.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.editor {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: clamp(1.3rem, 3vw, 2.1rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.editor h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 2.7rem);
+  line-height: 1.08;
+  margin: 0 0 0.7rem;
+  color: var(--pine);
+}
+.lede {
+  margin: 0 0 1.6rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+
+/* ---------- form ---------- */
+.field { margin-bottom: 1.15rem; }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+label, legend {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pine);
+  margin-bottom: 0.45rem;
+}
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fffdf7;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.8rem;
+  transition: border-color 0.15s ease;
+}
+textarea { resize: vertical; line-height: 1.55; font-family: var(--serif); font-size: 1.05rem; }
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cranberry);
+  box-shadow: 0 0 0 3px rgba(163, 22, 33, 0.14);
+}
+.hint { font-size: 0.82rem; color: var(--ink-soft); margin: 0.5rem 0 0; line-height: 1.5; }
+
+fieldset.picker { border: none; margin: 0 0 1.15rem; padding: 0; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fffdf7;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { border-color: var(--gold); }
+.chip[aria-checked="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.theme-swatch {
+  font: inherit;
+  text-align: left;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.85rem 0.9rem;
+  min-height: 74px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.theme-swatch:hover { transform: translateY(-2px); }
+.theme-swatch[aria-checked="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--gold); }
+.swatch-name { font-family: var(--serif); font-weight: 700; font-size: 0.95rem; }
+.theme-classic { background: linear-gradient(150deg, #b51c28, #7d1019); color: #f3d98b; }
+.theme-night { background: linear-gradient(170deg, #16283f, #0c1626); color: #eaf2fb; }
+.theme-cream { background: #f6efdd; color: var(--pine); border-color: var(--line); }
+.theme-retro { background: linear-gradient(150deg, #1d6a6a, #14504f); color: #f6c453; }
+
+/* ---------- buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.72rem 1.25rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.15s ease;
+}
+.btn:focus-visible, .chip:focus-visible, .theme-swatch:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.btn-primary { background: var(--cranberry); color: #fff; }
+.btn-primary:hover { background: var(--cranberry-dark); }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--pine); }
+.btn-ghost:hover { border-color: var(--gold); }
+.blessing-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.7rem; }
+
+.settings { margin-bottom: 1.3rem; border-top: 1px dashed var(--line); padding-top: 0.9rem; }
+.settings summary { cursor: pointer; font-weight: 600; color: var(--pine); font-size: 0.92rem; margin-bottom: 0.8rem; }
+
+.send-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.btn-send { background: var(--pine); color: var(--paper); flex: 1; font-size: 1.02rem; }
+.btn-send:hover { background: var(--pine-deep); }
+.btn-outline { background: transparent; border-color: var(--pine); color: var(--pine); flex: 1; font-size: 1.02rem; }
+.btn-outline:hover { background: var(--paper-dim); }
+.toast { min-height: 1.3em; margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--cranberry-dark); font-weight: 600; }
+
+/* ---------- preview ---------- */
+.preview { position: sticky; top: 1.2rem; }
+.card-mat {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px;
+  background: var(--paper);
+  /* airmail stripes */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--cranberry) 0 18px, var(--paper) 18px 36px,
+    #2b4c7e 36px 54px, var(--paper) 54px 72px
+  );
+  border-radius: 6px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+#cardCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+}
+.postmark {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 118px;
+  height: 118px;
+  border: 2.5px solid rgba(34, 48, 31, 0.55);
+  border-radius: 50%;
+  color: rgba(34, 48, 31, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  transform: rotate(12deg);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.postmark-date { font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0.08em; }
+.preview-note { text-align: center; color: #9db8a4; font-size: 0.85rem; margin-top: 1rem; }
+
+.footer {
+  padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
+  color: #7d9a86;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 880px) {
+  .studio { grid-template-columns: 1fr; }
+  .preview { position: static; order: -1; }
+  .card-mat { max-width: 420px; }
+  .topbar-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
