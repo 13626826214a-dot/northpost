@@ -362,8 +362,24 @@ function drawCard(canvas, state) {
 
 /* ------------------------------------------------------------------ */
 /* AI blessing generation (bring-your-own-key, graceful fallback)    */
+/* Nebius Token Factory serves open models through an OpenAI-        */
+/* compatible API, so both providers share one request shape.        */
 /* ------------------------------------------------------------------ */
-async function generateWithAI({ apiKey, model, tone, recipient, sender }) {
+const AI_PROVIDERS = {
+  nebius: {
+    label: "Nebius",
+    endpoint: "https://api.tokenfactory.nebius.com/v1/chat/completions",
+    defaultModel: "meta-llama/Meta-Llama-3.1-70B-Instruct"
+  },
+  openai: {
+    label: "OpenAI",
+    endpoint: "https://api.openai.com/v1/chat/completions",
+    defaultModel: "gpt-4o-mini"
+  }
+};
+
+async function generateWithAI({ provider, apiKey, model, tone, recipient, sender }) {
+  const cfg = AI_PROVIDERS[provider] || AI_PROVIDERS.nebius;
   const toneGuide = {
     warm: "warm, heartfelt and sincere",
     funny: "light-hearted and genuinely funny, with one good joke",
@@ -378,14 +394,14 @@ async function generateWithAI({ apiKey, model, tone, recipient, sender }) {
     "40 to 70 words. No placeholders, no quotation marks, no greeting line " +
     "like 'Dear ...' and no sign-off — just the blessing itself.";
 
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  const res = await fetch(cfg.endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Authorization": "Bearer " + apiKey
     },
     body: JSON.stringify({
-      model: model || "gpt-4o-mini",
+      model: model || cfg.defaultModel,
       messages: [
         { role: "system", content: "You write short, beautiful Christmas card blessings." },
         { role: "user", content: prompt }
@@ -397,7 +413,7 @@ async function generateWithAI({ apiKey, model, tone, recipient, sender }) {
   if (!res.ok) {
     let detail = "";
     try { detail = (await res.json())?.error?.message || ""; } catch (e) { /* ignore */ }
-    throw new Error(`OpenAI returned ${res.status}${detail ? ": " + detail : ""}`);
+    throw new Error(`${cfg.label} returned ${res.status}${detail ? ": " + detail : ""}`);
   }
   const data = await res.json();
   const text = data?.choices?.[0]?.message?.content?.trim();
@@ -416,14 +432,28 @@ if (typeof document !== "undefined") {
 
   const els = {
     recipient: $("recipient"), sender: $("sender"), blessing: $("blessing"),
-    apiKey: $("apiKey"), model: $("model"), toast: $("toast"),
+    provider: $("provider"), apiKey: $("apiKey"), apiKeyLabel: $("apiKeyLabel"),
+    model: $("model"), toast: $("toast"),
     generateBtn: $("generateBtn")
   };
   els.recipient.value = state.recipient;
   els.sender.value = state.sender;
   els.blessing.value = state.blessing;
-  els.apiKey.value = localStorage.getItem("northpost.apiKey") || "";
-  els.model.value = localStorage.getItem("northpost.model") || "gpt-4o-mini";
+  // Keys/models are stored per provider; the pre-v2 single key was OpenAI's.
+  if (!localStorage.getItem("northpost.openai.apiKey") && localStorage.getItem("northpost.apiKey")) {
+    localStorage.setItem("northpost.openai.apiKey", localStorage.getItem("northpost.apiKey"));
+    if (localStorage.getItem("northpost.model")) {
+      localStorage.setItem("northpost.openai.model", localStorage.getItem("northpost.model"));
+    }
+  }
+  els.provider.value = localStorage.getItem("northpost.provider") || "nebius";
+  function loadProviderSettings() {
+    const p = els.provider.value;
+    els.apiKeyLabel.textContent = AI_PROVIDERS[p].label + " API key";
+    els.apiKey.value = localStorage.getItem(`northpost.${p}.apiKey`) || "";
+    els.model.value = localStorage.getItem(`northpost.${p}.model`) || AI_PROVIDERS[p].defaultModel;
+  }
+  loadProviderSettings();
 
   let toastTimer = null;
   function toast(msg) {
@@ -464,10 +494,14 @@ if (typeof document !== "undefined") {
     render();
   });
 
+  els.provider.addEventListener("change", () => {
+    localStorage.setItem("northpost.provider", els.provider.value);
+    loadProviderSettings();
+  });
   els.apiKey.addEventListener("change", () =>
-    localStorage.setItem("northpost.apiKey", els.apiKey.value.trim()));
+    localStorage.setItem(`northpost.${els.provider.value}.apiKey`, els.apiKey.value.trim()));
   els.model.addEventListener("change", () =>
-    localStorage.setItem("northpost.model", els.model.value.trim()));
+    localStorage.setItem(`northpost.${els.provider.value}.model`, els.model.value.trim()));
 
   $("shuffleBtn").addEventListener("click", () => {
     els.blessing.value = pickBlessing(state.tone, els.blessing.value);
@@ -487,6 +521,7 @@ if (typeof document !== "undefined") {
     els.generateBtn.textContent = "The elves are writing…";
     try {
       els.blessing.value = await generateWithAI({
+        provider: els.provider.value,
         apiKey,
         model: els.model.value.trim(),
         tone: state.tone,
@@ -532,5 +567,5 @@ if (typeof document !== "undefined") {
 
 /* Exported for the Node test harness; ignored in the browser. */
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { BLESSINGS, TONES, THEMES, pickBlessing, encodeState, decodeState, wrapText, seededRandom, drawCard };
+  module.exports = { BLESSINGS, TONES, THEMES, AI_PROVIDERS, generateWithAI, pickBlessing, encodeState, decodeState, wrapText, seededRandom, drawCard };
 }

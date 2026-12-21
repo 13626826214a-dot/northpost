@@ -105,7 +105,7 @@ label, legend {
   color: var(--pine);
   margin-bottom: 0.45rem;
 }
-input[type="text"], input[type="password"], textarea {
+input[type="text"], input[type="password"], textarea, select {
   width: 100%;
   font: inherit;
   font-size: 1rem;
@@ -117,7 +117,7 @@ input[type="text"], input[type="password"], textarea {
   transition: border-color 0.15s ease;
 }
 textarea { resize: vertical; line-height: 1.55; font-family: var(--serif); font-size: 1.05rem; }
-input:focus, textarea:focus {
+input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--cranberry);
   box-shadow: 0 0 0 3px rgba(163, 22, 33, 0.14);

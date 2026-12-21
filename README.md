@@ -12,8 +12,9 @@ Built for the **Merry Shipmas** hackathon (Dec 12–19, 2026).
 
 - **Names + tone** — recipient, sender, and a tone picker (warm, funny,
   romantic, formal).
-- **AI blessing** — "Generate blessing with AI" calls the OpenAI chat
-  completions API with a key *you* paste in (see below). With no key, or if
+- **AI blessing** — "Generate blessing with AI" runs an open model on
+  **Nebius Token Factory** (OpenAI-compatible API; OpenAI also supported)
+  with a key *you* paste in (see below). With no key, or if
   the call fails, it gracefully falls back to 28 hand-written blessings
   (7 per tone), so the card always works.
 - **Four card designs**, drawn programmatically on a 1080 × 1350 canvas —
@@ -52,13 +53,15 @@ there is no server code.
 
 Northpost is bring-your-own-key by design:
 
-- Open **AI settings** on the page and paste an OpenAI API key.
-- The key is stored **only in your browser's localStorage** and sent **only
-  to `api.openai.com`** when you press Generate. There is no Northpost
+- Open **AI settings** on the page, pick a provider (Nebius Token Factory
+  by default, OpenAI if that is the key you have) and paste its API key.
+- The key is stored **only in your browser's localStorage** (per provider)
+  and sent **only to that provider** (`api.tokenfactory.nebius.com` or
+  `api.openai.com`) when you press Generate. There is no Northpost
   server to send it to.
-- The model field defaults to `gpt-4o-mini` (fast and cheap — a blessing
-  costs a fraction of a cent) and can be changed to any chat model your key
-  can access, e.g. event-provided credits.
+- The model field defaults to `meta-llama/Meta-Llama-3.1-70B-Instruct` on
+  Nebius (`gpt-4o-mini` on OpenAI) and can be changed to any chat model
+  your key can access, e.g. event-provided credits.
 - No key? Generation still works from the built-in classics. A failed call
   (bad key, no network, rate limit) falls back the same way and tells you why.
 
